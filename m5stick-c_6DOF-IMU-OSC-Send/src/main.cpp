@@ -41,6 +41,7 @@
 #include "Arduino.h"
 #include <iostream>
 #include <M5StickC.h>
+#include <WiFi.h>
 #include "OSCBundle.h"
 #include "OSCMessage.h"
 #include "OSCTiming.h"
@@ -59,8 +60,10 @@ float gyroX, gyroY, gyroZ;
 float accX, accY, accZ;
 float pitch, roll, yaw;
 
+const unsigned long LOOP_INTERVAL_MS = 10; // 100 Hz
+unsigned long lastLoopTime = 0;
+
 uint8_t batteryPercentage();
-void drawImuTriangle();
 void initM5_IMU();
 void initOSCvariables();
 void sendOSCBundle();
@@ -74,30 +77,35 @@ void setup() {
   Serial.begin(115200);
 #endif
 
+  // Reduce CPU clock to lower power draw — 80 MHz is sufficient for IMU + OSC.
+  setCpuFrequencyMhz(80);
+
   // Initialize M5StickC, the IMU sensor and display boot message.
   initM5_IMU();
 
-  // Initialize Puara module and start the process. 
+  // Initialize Puara module and start the process.
   // This will set up the filesystem, connect to WiFi and start the webserver.
   puara.start();
 
-  // Start the UDP connection for OSC transmission. 
+  // Enable WiFi modem sleep — radio duty-cycles between UDP transmissions.
+  WiFi.setSleep(true);
+
+  // Start the UDP connection for OSC transmission.
   // The port number is defined in settings.json file and can be changed in the web interface.
   initOSCvariables();
+
+  // Turn off LCD backlight after boot — screen is not used during main loop.
+  M5.Axp.SetLDO2(false);
 
 }
 
 void loop() {
 
-// Update IMU data by reading from the sensor. 
-// The data is stored in global variables for later use in drawing and OSC transmission.
+  unsigned long now = millis();
+  if (now - lastLoopTime < LOOP_INTERVAL_MS) return;
+  lastLoopTime = now;
+
   updateIMUData();
-
-// Draw a triangle on the LCD screen to visualize the orientation of the board. 
-// The triangle's position, size and color changes according to the IMU data and battery level.
-  drawImuTriangle();
-
-// Bundle and send OSC messages
   sendOSCBundle();
 
 }
@@ -117,51 +125,6 @@ uint8_t batteryPercentage() {
   return (uint8_t)pct;
 }
 
-// This function draws a triangle on the LCD screen to visualize the orientation of the board.
-// The triangle's position is determined by the roll and pitch values, its size is determined by
-// the acceleration magnitude, and its color changes according to the battery level.
-void drawImuTriangle() {
-
-  float ax = accX * M5.IMU.aRes;
-  float ay = accY * M5.IMU.aRes;
-  float az = accZ * M5.IMU.aRes;
-  float accelG = sqrtf(ax * ax + ay * ay + az * az);
-
-  int16_t centerX = 40 + (int16_t)constrain(roll * 0.5f, -24, 24);
-  int16_t centerY = 80 + (int16_t)constrain(pitch * 0.5f, -24, 24);
-  int16_t size = 18 + (int16_t)constrain((accelG - 1.0f) * 8.0f, -10, 20);
-
-  float angle = yaw * DEG_TO_RAD;
-  float s = sinf(angle);
-  float c = cosf(angle);
-
-  int16_t vx0 = 0;
-  int16_t vy0 = -size;
-  int16_t vx1 = -size;
-  int16_t vy1 = size;
-  int16_t vx2 = size;
-  int16_t vy2 = size;
-
-  int16_t x0 = centerX + (int16_t)(vx0 * c - vy0 * s);
-  int16_t y0 = centerY + (int16_t)(vx0 * s + vy0 * c);
-  int16_t x1 = centerX + (int16_t)(vx1 * c - vy1 * s);
-  int16_t y1 = centerY + (int16_t)(vx1 * s + vy1 * c);
-  int16_t x2 = centerX + (int16_t)(vx2 * c - vy2 * s);
-  int16_t y2 = centerY + (int16_t)(vx2 * s + vy2 * c);
-
-  uint8_t battPct = batteryPercentage();
-  float battVoltage = M5.Axp.GetBatVoltage();
-  uint16_t triColor = battPct > 50 ? GREEN : (battPct > 25 ? YELLOW : RED);
-
-  M5.Lcd.fillScreen(BLACK);
-  M5.Lcd.fillTriangle(x0, y0, x1, y1, x2, y2, triColor);
-  M5.Lcd.drawTriangle(x0, y0, x1, y1, x2, y2, WHITE);
-
-  M5.Lcd.setCursor(0, 0);
-  M5.Lcd.setTextColor(WHITE);
-  M5.Lcd.setTextSize(1);
-  M5.Lcd.printf("Bat: %u%%\nV: %.2fV\nIP: %s", battPct, battVoltage, ip_addr.c_str());
-}
 
 // This function initializes the M5StickC, sets up the IMU sensor and displays 
 // a boot message on the LCD screen.
@@ -210,6 +173,9 @@ void sendOSCBundle(){
     bundle.add((osc_prefix + "/IMU/YPR/Roll").c_str()).add(roll);
     bundle.add((osc_prefix + "/IMU/YPR/Pitch").c_str()).add(pitch);
     bundle.add((osc_prefix + "/IMU/YPR/Yaw").c_str()).add(yaw);
+
+    bundle.add((osc_prefix + "/battery/percentage").c_str()).add((int32_t)batteryPercentage());
+    bundle.add((osc_prefix + "/battery/voltage").c_str()).add(M5.Axp.GetBatVoltage());
 
     Udp.beginPacket(oscIP.c_str(), oscPort);
     bundle.setTimetag(oscTime());
