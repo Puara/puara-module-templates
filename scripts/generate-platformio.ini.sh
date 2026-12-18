@@ -56,6 +56,7 @@ EOL
 
 # big-bang::before { content: "";}
 # Add dependencies based on the template
+# libmapper comes from a fork with libmapper/libmapper-arduino#2 until that PR is merged
 case "${TEMPLATE}" in
   basic-littlefs)
     echo "    $PUARA_MODULE_PATH" >> "${OUTPUT_FILE}"
@@ -129,12 +130,12 @@ case "${TEMPLATE}" in
     ;;
   libmapper-osc-littlefs)
     echo "    $PUARA_GESTURES_PATH" >> "${OUTPUT_FILE}"
-    echo "    https://github.com/mathiasbredholt/libmapper-arduino.git#v0.3" >> "${OUTPUT_FILE}"
+    echo "    https://github.com/edumeneses/libmapper-arduino.git#0f9daca530904acef79f36a177f0585bbe4c7305" >> "${OUTPUT_FILE}"
     echo "    $PUARA_MODULE_PATH" >> "${OUTPUT_FILE}"
     ;;
   libmapper-osc-spiffs)
     echo "    $PUARA_GESTURES_PATH" >> "${OUTPUT_FILE}"
-    echo "    https://github.com/mathiasbredholt/libmapper-arduino.git#v0.3" >> "${OUTPUT_FILE}"
+    echo "    https://github.com/edumeneses/libmapper-arduino.git#0f9daca530904acef79f36a177f0585bbe4c7305" >> "${OUTPUT_FILE}"
     echo "    $PUARA_MODULE_PATH" >> "${OUTPUT_FILE}"
     ;;
   *)
