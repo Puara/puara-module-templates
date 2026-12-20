@@ -9,6 +9,7 @@
 // Include Puara's module manager
 // If using Arduino.h, include it before including puara.h
 #include "puara.h"
+#include "puara_defaults.h"
 
 #include <iostream>
 
@@ -83,10 +84,15 @@ void setup() {
     button = random(2);
     randomHoldTime = random(200, 5001);
 
+    // Default configuration and settings of this device (see puara_defaults.h)
+    puara.set_default_config_json(puara_default_config);
+    puara.set_default_settings_json(puara_default_settings);
+
     /*
-     * The Puara start function initializes the spiffs, reads the config and custom JSON
-     * settings, start the wi-fi AP, connects to SSID, starts the webserver, serial
-     * listening, MDNS service, and scans for WiFi networks.
+     * The Puara start function reads the configuration and the settings (the defaults
+     * above, replaced by the values saved on the board), starts the wi-fi AP, connects
+     * to SSID, starts the webserver, serial listening, MDNS service, and scans for
+     * WiFi networks.
      */
     puara.start();
 

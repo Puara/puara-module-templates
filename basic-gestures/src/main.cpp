@@ -10,6 +10,7 @@
 // Include Puara's module manager
 // If using Arduino.h, include it before including puara.h
 #include "puara.h"
+#include "puara_defaults.h"
 
 // Include Puara-gestures:
 // https://github.com/Puara/puara-gestures
@@ -46,24 +47,28 @@ void setup() {
     // Initialize the IMU simulator
     imu.begin(); 
 
+    // Default configuration and settings of this device (see puara_defaults.h)
+    puara.set_default_config_json(puara_default_config);
+    puara.set_default_settings_json(puara_default_settings);
+
     /*
-     * The Puara start function initializes the spiffs, reads the config and custom JSON
-     * settings, start the wi-fi AP, connects to SSID, starts the webserver, serial 
-     * listening, MDNS service, and scans for WiFi networks.
+     * The Puara start function reads the configuration and the settings (the defaults
+     * above, replaced by the values saved on the board), starts the wi-fi AP, connects
+     * to SSID, starts the webserver, serial listening, MDNS service, and scans for
+     * WiFi networks.
      */
     puara.start();
 
-    /* 
-     * Printing custom settings stored. The data/config.json values will print during 
-     * Initialization (puara.start)
-     * Comment this part if you want to run on Wokwi. Wokwi currently does not support SPIFFS
+    /*
+     * Printing the settings. The configuration prints during the initialization
+     * (puara.start)
      */
-    // std::cout << "\n" 
-    // << "Settings stored in data/settings.json:\n" 
-    // << "Hitchhiker: "           << puara.getVarText  ("Hitchhiker")           << "\n"
-    // << "answer_to_everything: " << puara.getVarNumber("answer_to_everything") << "\n"
-    // << "variable3: "            << puara.getVarNumber("variable3")            << "\n"
-    // << std::endl;
+    std::cout << "\n"
+    << "Settings:\n"
+    << "Hitchhiker: "           << puara.getVarText  ("Hitchhiker")           << "\n"
+    << "answer_to_everything: " << puara.getVarNumber("answer_to_everything") << "\n"
+    << "variable3: "            << puara.getVarNumber("variable3")            << "\n"
+    << std::endl;
 }
 
 void loop() {
