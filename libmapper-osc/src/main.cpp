@@ -8,6 +8,7 @@
 unsigned int firmware_version = 20220906;
 
 #include "Arduino.h"
+#include <esp_pthread.h>
 
 // Include Puara's module manager
 // If using Arduino.h, include it before including puara.h
@@ -110,6 +111,11 @@ void setup() {
 
     // Add method that will match any path and args and start server
     lo_server_thread_add_method(osc_server, NULL, NULL, generic_handler, NULL);
+    // The OSC server runs in a pthread, and the default stack (2048 bytes) is too small
+    // for the printf calls of generic_handler
+    esp_pthread_cfg_t pthread_config = esp_pthread_get_default_config();
+    pthread_config.stack_size = 8192;
+    esp_pthread_set_cfg(&pthread_config);
     lo_server_thread_start(osc_server);
 
     // creating the libmapper device
