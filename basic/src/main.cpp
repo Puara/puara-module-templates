@@ -28,6 +28,9 @@ void setup() {
     puara.set_default_config_json(puara_default_config);
     puara.set_default_settings_json(puara_default_settings);
 
+    // Uncomment this line to protect the web pages with the access point password (APpasswd)
+    // puara.require_web_password();
+
     /*
      * The Puara start function reads the configuration and the settings (the defaults
      * above, replaced by the values saved on the board), starts the wi-fi AP, connects
