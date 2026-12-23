@@ -226,6 +226,17 @@ Demonstrates integration with libmapper, a distributed signal mapping system. Th
 
 ---
 
+### 9. Filesystem Example
+
+Keeps files on the device with LittleFS. This template:
+- Reads a sequence of values from a text file of the `data/` folder, and prints one value per second
+- Chooses the file with a setting of the web interface, without a new upload
+- Writes a file on the device (the number of times the device started)
+
+puara-module does not need a filesystem. Use this template only when your project has its own files, and upload them after the firmware. For detailed instructions, refer to the template's README file.
+
+---
+
 
 ## References
 
