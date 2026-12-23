@@ -49,7 +49,7 @@ This project is designed for artists and creators interested in:
 
 
 > #### ⚠️ **Important detail for users**
-> The firmware contains the web pages and the default configuration and settings of the device (`src/puara_defaults.h`). The values saved from the web pages or the serial port stay on the device after a firmware upload, and they take precedence over the defaults. To return a device to its defaults, send `factoryreset` in the serial monitor (see [Configuration and Settings](https://puara.github.io/puara-module/storage.html)).
+> The firmware contains the web pages and the default configuration and settings of the device (`src/puara_defaults.h`). The values saved from the web pages or the serial port stay on the device after a firmware upload, and they take precedence over the defaults. To return a device to its defaults, send `/*/factoryreset` in the serial monitor (see [Control over USB](https://puara.github.io/puara-module/usb_control.html)).
 
 
 
