@@ -237,6 +237,17 @@ puara-module does not need a filesystem. Use this template only when your projec
 
 ---
 
+### 10. M5StickC IMU OSC Example
+
+Sends the motion data of an M5StickC as OSC messages. This template:
+- Reads the accelerometer, the gyroscope, and the orientation (yaw, pitch, and roll) of the built-in IMU
+- Sends the values as one OSC bundle to a specified IP address and port
+- Shows the orientation, the battery level, and the IP address on the screen of the device
+
+This template only builds for the M5StickC.
+
+---
+
 
 ## References
 
