@@ -1,28 +1,27 @@
-# Puara Module : Basic Example
+# Puara Module : FTM Example
 
 ## Overview
 
-A minimal example demonstrating core Puara Module functionality. This template:
-- Initializes the Puara module manager
-- Reads custom settings from the JSON configuration files
-- Outputs dummy sensor data to the serial monitor
-- Demonstrates how to access custom configuration variables using `getVarText()` and `getVarNumber()`
+Measures the distance between a board (the initiator) and up to four access points (the responders) with Fine Time Measurement (FTM, the distance measurement of the WiFi standard). This template:
+- Finds the responders by their network names, which are settings of the device
+- Takes 1000 measurements per responder at one position, and prints them as CSV on the serial port
+- Prints the number of successes and errors per responder at the end
 
-## How It Works
+The original ESP32 (the TinyPICO, for example) does not support FTM. The template uses an ESP32-C3 by default.
 
-When initiating the program, the module manager will try to connect to the WiFi Network (SSID) defined in `config.json`. 
+**Note**: the FTM functions are not in a release of `puara-module` yet. The template needs a local clone of `puara-module` next to `puara-module-templates`, with the functions of [pull request 102](https://github.com/Puara/puara-module/pull/102) on top of release 2.0.0.
 
-If you want the board to connect to a specific WiFi network, modify the `wifiSSID` and `wifiPSK` values in `config.json` with your network name and password respectively and then build/upload the filesystem. 
+## How to Run a Test
 
-After the board connects to an external SSID, it will also create its own WiFi Access Point **(STA-AP mode)**. 
+1. Turn on the responders. By default, their network names are `ftm_responder_001` to `ftm_responder_004`.
+2. Set `CURRENT_POSITION` in `src/main.cpp` to the position of the initiator, then build and upload the firmware.
+3. Open the serial monitor at 115200 baud and save the output. The lines that start with `#` are comments, and the other lines are CSV.
+4. Repeat steps 2 and 3 for each position.
 
-If the process cannot connect to a valid SSID, it will still create its own WiFi Access Point **(AP mode)** to which users may connect and communicate with the board.
+The coordinates of the positions and of the responders for the CSV output are in `src/main.cpp` (`test_positions` and `responder_info`).
 
-User may modify/add custom values in `settings.json` and access them in their program at any moment by using the **puara.getVarText("name")** and/or **puara.getVarNumber("name")** for text or number fields respectively; make sure to respect the JSON *name/value* pairing. 
+## Configuration and Settings
 
-User may modify said values via the web server settings page and the defined values will persist even after shutting down/rebooting the system. 
-This is very useful if you wish to have easily configurable variables without having to rebuild/reflash your entire system.
+The default configuration and settings of the device are in `src/puara_defaults.h`. The program reads the network names of the responders (`Responder1_SSID` to `Responder4_SSID`) from the settings.
 
-To access the web server, connect to the same network/SSID as the board is connected to, or connect to the board's WiFi access point, and enter the board's IP address in any web browser. 
-
-User may also type the network name followed by `.local` in the browser's address bar. Default network name is `device`_`id` (see `config.json file`) : **Puara_001**. Hence type `puara_001.local` in the browser's address bar to access web server pages.
+You can also change the settings from the web pages of the device. Connect to its access point (`ftm_initiator_001` by default) and open `ftm_initiator_001.local` or the IP address of the board in a browser. The saved values stay on the device after a firmware upload, and they take precedence over the defaults of `src/puara_defaults.h`. To return to the defaults, send `/*/factoryreset` in the serial monitor.

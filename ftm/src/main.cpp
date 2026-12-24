@@ -17,6 +17,7 @@
 
 #include "Arduino.h"
 #include "puara.h"
+#include "puara_defaults.h"
 
 #include <iostream>
 #include <map>
@@ -114,6 +115,10 @@ void setup() {
     #ifdef Arduino_h
         Serial.begin(115200);
     #endif
+
+    // Default configuration and settings of this device (see puara_defaults.h)
+    puara.set_default_config_json(puara_default_config);
+    puara.set_default_settings_json(puara_default_settings);
 
     puara.start();
     init_FTM(MLAT_MODE);
