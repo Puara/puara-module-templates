@@ -32,9 +32,11 @@ if [[ "${BOARD}" == "m5stick-c" || "${TEMPLATE}" == libmapper-osc* ]]; then
   PLATFORM="espressif32"
 fi
 
-# The C files of the M5StickC library do not compile as C23, the default of Arduino core 4.0
+# The C files of the M5StickC library do not compile as C23, the default of Arduino core 4.0.
+# The espressif32 platform keeps the C23 flag, so this template uses pioarduino.
 EXTRA_UNFLAGS=""
 if [[ "${TEMPLATE}" == m5stick-c* ]]; then
+  PLATFORM="https://github.com/pioarduino/platform-espressif32/releases/download/stable/platform-espressif32.zip"
   EXTRA_FLAGS="${EXTRA_FLAGS} -std=gnu17"
   EXTRA_UNFLAGS="-std=gnu23"
 fi
