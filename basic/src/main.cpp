@@ -9,6 +9,7 @@
 // Include Puara's module manager
 // If using Arduino.h, include it before including puara.h
 #include "puara.h"
+#include "puara_defaults.h"
 
 #include <iostream>
 
@@ -23,10 +24,18 @@ void setup() {
         Serial.begin(115200);
     #endif
 
+    // Default configuration and settings of this device (see puara_defaults.h)
+    puara.set_default_config_json(puara_default_config);
+    puara.set_default_settings_json(puara_default_settings);
+
+    // Uncomment this line to protect the web pages with the access point password (APpasswd)
+    // puara.require_web_password();
+
     /*
-     * The Puara start function initializes the spiffs, reads the config and custom JSON
-     * settings, starts the wi-fi AP, connects to SSID, starts the webserver, serial
-     * listening, MDNS service, and scans for WiFi networks.
+     * The Puara start function reads the configuration and the settings (the defaults
+     * above, replaced by the values saved on the board), starts the wi-fi AP, connects
+     * to SSID, starts the webserver, serial listening, MDNS service, and scans for
+     * WiFi networks.
      *
      * The first parameter governs which method puara will use to read serial command, the default beign UART.
      *
@@ -35,11 +44,11 @@ void setup() {
      */
     puara.start(PuaraAPI::UART_MONITOR, ESP_LOG_VERBOSE);
     /*
-     * Printing custom settings stored. The data/config.json values will print during
-     * Initialization (puara.start)
+     * Printing the settings. The configuration prints during the initialization
+     * (puara.start)
      */
     std::cout << "\n"
-    << "Settings stored in data/settings.json:\n"
+    << "Settings:\n"
     << "Hitchhiker: "           << puara.getVarText ("Hitchhiker")            << "\n"
     << "answer_to_everything: " << puara.getVarNumber("answer_to_everything") << "\n"
     << "variable3: "            << puara.getVarNumber("variable3")            << "\n"
