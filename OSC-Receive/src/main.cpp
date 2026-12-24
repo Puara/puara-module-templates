@@ -7,15 +7,15 @@
 // Please refer to CNMAT's OSC repository on Github for more details on OSC.  //
 //                                                                            //
 // Puara Module Manager facilitates embedded sytem development by providing   //
-// a set of pre-defined modules that manage filesystem, webserver and network //
-// connections so the user can focus on easier prototyping of the system.     //
+// a set of pre-defined modules that manage the configuration, webserver and  //
+// network connections so the user can focus on easier prototyping.           //
 //                                                                            //
-// This program will configure the filesystem with information found in       //
-// config.json and settings.json files. The process will then try to connect  //
-// to the WiFi Network (SSID) defined in config.json (STA mode).              //
-// If the user wants the board to connect to a specific WiFi network, they    //
-// may modify the "wifiSSID" and "wifiPSK" values in config.json file with    //
-// the name of the desired WiFi network and it's password respectively.       //
+// This program reads its default configuration and settings from             //
+// puara_defaults.h, and the values saved on the board replace them. The      //
+// process will then try to connect to the WiFi Network (SSID) of the         //
+// configuration (STA mode). If the user wants the board to connect to a      //
+// specific WiFi network, they may modify the "wifiSSID" and "wifiPSK"        //
+// values in puara_defaults.h, or enter them on the config page of the board. //
 //                                                                            //
 // If the process cannot connect to a valid SSID, it will create it's own     //
 // WiFi Access Point (AP mode) to which users may connect and send OSC        //
@@ -33,6 +33,7 @@
 
 #include "Arduino.h"
 #include "puara.h"
+#include "puara_defaults.h"
 #include <OSCMessage.h>
 #include <WiFiUdp.h>
 
@@ -55,6 +56,10 @@ void setup() {
 #ifdef Arduino_h
   Serial.begin(115200);
 #endif
+  // Default configuration and settings of this device (see puara_defaults.h)
+  puara.set_default_config_json(puara_default_config);
+  puara.set_default_settings_json(puara_default_settings);
+
   puara.start();
   Udp.begin(puara.getVarNumber("localPORT"));
   puara.set_settings_changed_handler(onSettingsChanged);
