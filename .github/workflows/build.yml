@@ -9,8 +9,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # we have 8 pio templates, which we want to build for 5 different boards
-        template: [basic, basic-gestures, OSC-Duplex, OSC-Send, OSC-Receive, button-osc, libmapper-osc, ble-advertising]
+        # we have 9 pio templates, which we want to build for 5 different boards
+        template: [basic, basic-gestures, filesystem, OSC-Duplex, OSC-Send, OSC-Receive, button-osc, libmapper-osc, ble-advertising]
         environment:
           - name: xiao_esp32s3
             board: seeed_xiao_esp32s3

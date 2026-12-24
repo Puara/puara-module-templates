@@ -56,6 +56,10 @@ case "${TEMPLATE}" in
   basic)
     echo "    $PUARA_MODULE_PATH" >> "${OUTPUT_FILE}"
     ;;
+  filesystem)
+    echo "    $PUARA_MODULE_PATH" >> "${OUTPUT_FILE}"
+    echo "board_build.filesystem = littlefs" >> "${OUTPUT_FILE}"
+    ;;
   basic-gestures)
     echo "    $PUARA_MODULE_PATH" >> "${OUTPUT_FILE}"
     echo "    $PUARA_GESTURES_PATH" >> "${OUTPUT_FILE}"
