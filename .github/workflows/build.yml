@@ -32,6 +32,13 @@ jobs:
           - template: libmapper-osc
             environment:
               name: ESP32-C6
+        include:
+          # this template uses the screen and the IMU of the M5StickC, so it only builds for that board
+          - template: m5stick-c_6DOF-IMU-OSC-Send
+            environment:
+              name: m5stick-c
+              board: m5stick-c
+              extra_flags: "-DBOARD_HAS_PSRAM -mfix-esp32-psram-cache-issue"
 
     steps:
       - uses: actions/checkout@v4

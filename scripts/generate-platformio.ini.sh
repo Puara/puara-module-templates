@@ -32,6 +32,13 @@ if [[ "${BOARD}" == "m5stick-c" || "${TEMPLATE}" == libmapper-osc* ]]; then
   PLATFORM="espressif32"
 fi
 
+# The C files of the M5StickC library do not compile as C23, the default of Arduino core 4.0
+EXTRA_UNFLAGS=""
+if [[ "${TEMPLATE}" == m5stick-c* ]]; then
+  EXTRA_FLAGS="${EXTRA_FLAGS} -std=gnu17"
+  EXTRA_UNFLAGS="-std=gnu23"
+fi
+
 # Write the file
 cat <<EOL > "${OUTPUT_FILE}"
 [platformio]
@@ -45,7 +52,7 @@ monitor_echo = yes
 monitor_filters = default,esp32_exception_decoder
 build_type = release
 build_flags = -std=gnu++2a ${EXTRA_FLAGS}
-build_unflags = -std=gnu++11 -std=gnu++14 -std=gnu++17
+build_unflags = -std=gnu++11 -std=gnu++14 -std=gnu++17 ${EXTRA_UNFLAGS}
 lib_deps =
 EOL
 
@@ -67,6 +74,12 @@ case "${TEMPLATE}" in
   OSC-Duplex|OSC-Send|OSC-Receive)
     echo "    $PUARA_MODULE_PATH" >> "${OUTPUT_FILE}"
     echo "    $PUARA_CNMAT_OSC_PATH" >> "${OUTPUT_FILE}"
+    ;;
+  m5stick-c_6DOF-IMU-OSC-Send)
+    echo "    $PUARA_MODULE_PATH" >> "${OUTPUT_FILE}"
+    echo "    $PUARA_CNMAT_OSC_PATH" >> "${OUTPUT_FILE}"
+    echo "    https://github.com/m5stack/M5StickC.git#0.3.0" >> "${OUTPUT_FILE}"
+    echo "board_build.variant = m5stack_stickc" >> "${OUTPUT_FILE}"
     ;;
   ble-advertising)
     echo "    $PUARA_GESTURES_PATH" >> "${OUTPUT_FILE}"
