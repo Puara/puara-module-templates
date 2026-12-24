@@ -11,6 +11,7 @@
 #include "MicroCbor.hpp"
 #include "NimBLEDevice.h"
 #include "puara.h"
+#include "puara_defaults.h"
 #include <iostream>
 
 Puara puara;
@@ -19,7 +20,7 @@ Puara puara;
 int32_t sensor1, sensor2;
 
 // Update rates in frequency and period
-float target_frequency = 500.0;
+float target_frequency = 50.0;
 // BLE advertising intervals are quantized in steps of 0.625ms and
 // is configured with the setAdvertisingInterval function.
 uint16_t ble_interval_value = static_cast<uint16_t>((1/target_frequency)/0.000625);
@@ -39,16 +40,21 @@ void setup() {
     // Initialize NimBLE device
     NimBLEDevice::init(puara.dmi_name());
 
+    // Default configuration and settings of this device (see puara_defaults.h)
+    puara.set_default_config_json(puara_default_config);
+    puara.set_default_settings_json(puara_default_settings);
+
     /*
-     * The Puara start function initializes the spiffs, reads the config and custom JSON
-     * settings, start the wi-fi AP, connects to SSID, starts the webserver, serial
-     * listening, MDNS service, and scans for WiFi networks.
+     * The Puara start function reads the configuration and the settings (the defaults
+     * above, replaced by the values saved on the board), starts the wi-fi AP, connects
+     * to SSID, starts the webserver, serial listening, MDNS service, and scans for
+     * WiFi networks.
      */
     puara.start();
 
     // Printing custom settings stored:
     std::cout << "\n"
-    << "Settings stored in settings.json:\n"
+    << "Settings:\n"
     << "Hitchhiker: " << puara.getVarText ("Hitchhiker") << "\n"
     << "answer_to_everything: " << puara.getVarNumber("answer_to_everything") << "\n"
     << "You may change these to have custom values kept in memory for your project.\n" 
@@ -92,14 +98,12 @@ void loop() {
     advert_data.insert(advert_data.begin(), manufacturer_id[1]);
     advert_data.insert(advert_data.begin(), manufacturer_id[0]);
 
-//    pAdvertising->stop();
-//    pAdvertising->clearData();
     pAdvertising->reset();
     NimBLEAdvertisementData advertisementData;
     advertisementData.setManufacturerData(advert_data.data(), advert_data.size());
     pAdvertising->setAdvertisementData(advertisementData);
-    pAdvertising->start()
-    ;
+    pAdvertising->start();
+
     // run at the target frequency
     vTaskDelay(period_ms / portTICK_PERIOD_MS);
 }
