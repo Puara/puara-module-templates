@@ -9,33 +9,31 @@
 // details on OSC.                                                            //
 //                                                                            //
 // Puara Module Manager facilitates embedded sytem development by providing   //
-// a set of pre-defined modules that manage filesystem, webserver and network //
-// connections so the user can focus on easier prototyping of the system.     //
+// a set of pre-defined modules that manage the configuration, webserver and  //
+// network connections so the user can focus on easier prototyping.           //
 //                                                                            //
-// Puara Module will configure the filesystem with information found in       //
-// config.json and settings.json files. The process will then try to connect  //
-// to the WiFi Network (SSID) defined in config.json (STA mode).              //
-// If the user wants the board to connect to a specific WiFi network, they    //
-// may modify the "wifiSSID" and "wifiPSK" values in config.json file with    //
-// the name of the desired WiFi network and it's password respectively.       //
+// This program reads its default configuration and settings from             //
+// puara_defaults.h, and the values saved on the board replace them. The      //
+// process will then try to connect to the WiFi Network (SSID) of the         //
+// configuration (STA mode). If the user wants the board to connect to a      //
+// specific WiFi network, they may modify the "wifiSSID" and "wifiPSK"        //
+// values in puara_defaults.h, or enter them on the config page of the board. //
 //                                                                            //
-// If the "persistentAP" flag in config.json is left to 1 (True), the process //
-// will create a WiFi Access Point (AP mode) even if it successfully connects //
-// to a WiFi network. This allows users to connect to the board's own network //
-// and access the webserver to change settings even when the board is         //
-// connected to another WiFi network.                                         //
+// If the "persistentAP" flag of the configuration is left to 1 (True), the   //
+// process will create a WiFi Access Point (AP mode) even if it successfully  //
+// connects to a WiFi network. This allows users to connect to the board's    //
+// own network and access the webserver to change settings even when the      //
+// board is connected to another WiFi network.                                //
 //                                                                            //
 // The process will then start a webserver where users may modify             //
 // configurations and settings of their board/program without having to       //
-// rebuild/reflash their program. Users may configure IP address and port in  //
-// settings.json.                                                             // 
+// rebuild/reflash their program. Users may configure the IP address and port //
+// on the settings page.                                                      //
 // Access these webpages by connecting to the board's WiFi network, open a    //
 // browser and type the network name followed by ".local" in the address bar. //
 // For example, if the board's network name is the default "Puara_001", type  //
 // "puara_001.local" in the browser's address bar.                            //
 // If in STA mode, type the board's IP address in the browser's address bar.  //
-//                                                                            //
-// **REMEMBER : USER MUST BUILD+UPLOAD PROGRAM AND FILESYSTEM IN TWO STEPS**  //
 //****************************************************************************//
 
 #include "Arduino.h"
@@ -45,6 +43,7 @@
 #include "OSCMessage.h"
 #include "OSCTiming.h"
 #include "puara.h"
+#include "puara_defaults.h"
 #include <WiFiUdp.h>
 
 Puara puara;
@@ -77,12 +76,16 @@ void setup() {
   // Initialize M5StickC, the IMU sensor and display boot message.
   initM5_IMU();
 
+  // Default configuration and settings of this device (see puara_defaults.h)
+  puara.set_default_config_json(puara_default_config);
+  puara.set_default_settings_json(puara_default_settings);
+
   // Initialize Puara module and start the process. 
-  // This will set up the filesystem, connect to WiFi and start the webserver.
+  // This will read the saved values, connect to WiFi and start the webserver.
   puara.start();
 
   // Start the UDP connection for OSC transmission. 
-  // The port number is defined in settings.json file and can be changed in the web interface.
+  // The port number is defined in puara_defaults.h and can be changed in the web interface.
   initOSCvariables();
 
 }
