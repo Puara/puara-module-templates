@@ -32,6 +32,13 @@ if [[ "${BOARD}" == "m5stick-c" || "${TEMPLATE}" == libmapper-osc* ]]; then
   PLATFORM="espressif32"
 fi
 
+# The sketch of USB-MIDI controls the USB port, and starts it after the MIDI device
+UNFLAGS="-std=gnu++11 -std=gnu++14 -std=gnu++17"
+if [[ "${TEMPLATE}" == "USB-MIDI" ]]; then
+  EXTRA_FLAGS+=" -DARDUINO_USB_MODE=0 -DARDUINO_USB_CDC_ON_BOOT=0"
+  UNFLAGS+=" -DARDUINO_USB_MODE=1 -DARDUINO_USB_CDC_ON_BOOT=1"
+fi
+
 # Write the file
 cat <<EOL > "${OUTPUT_FILE}"
 [platformio]
@@ -45,7 +52,7 @@ monitor_echo = yes
 monitor_filters = default,esp32_exception_decoder
 build_type = release
 build_flags = -std=gnu++2a ${EXTRA_FLAGS}
-build_unflags = -std=gnu++11 -std=gnu++14 -std=gnu++17
+build_unflags = ${UNFLAGS}
 lib_deps =
 EOL
 
@@ -59,6 +66,10 @@ case "${TEMPLATE}" in
   filesystem)
     echo "    $PUARA_MODULE_PATH" >> "${OUTPUT_FILE}"
     echo "board_build.filesystem = littlefs" >> "${OUTPUT_FILE}"
+    ;;
+  USB-MIDI)
+    echo "    $PUARA_MODULE_PATH" >> "${OUTPUT_FILE}"
+    echo "lib_ldf_mode = deep" >> "${OUTPUT_FILE}"
     ;;
   basic-gestures)
     echo "    $PUARA_MODULE_PATH" >> "${OUTPUT_FILE}"
