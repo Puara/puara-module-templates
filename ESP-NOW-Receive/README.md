@@ -1,6 +1,10 @@
 # ESP-NOW-Receive
 
-This template receives the OSC messages that other ESP32 boards send with ESP-NOW, and forwards them to a computer on the USB cable. Use it with [ESP-NOW-Send](../ESP-NOW-Send/) on the other boards. One receiver serves several boards.
+This template is the relay between ESP-NOW and a computer. It receives the OSC messages that other ESP32 boards send, and forwards them to a computer on the USB cable. Use it with [ESP-NOW-Send](../ESP-NOW-Send/) on the other boards. One receiver serves several boards.
+
+Boards that use ESP-NOW can also exchange data with each other without a computer. They need a relay only when a computer has to receive the data.
+
+The relay can also send its own sensor data on the cable, with or without the radio (see [Sensors on this Board](#sensors-on-this-board)).
 
 ## Read the Messages on a Computer
 
@@ -36,7 +40,21 @@ The WiFi of the device stays off, so it has no web page. A computer changes the 
 
 | Setting | Default | Value |
 |---------|---------|-------|
-| `channel` | 6 | Channel of the radio (1 to 13), the same on every board |
+| `channel` | 6 | Channel of the radio (1 to 13), the same on every board. 0 keeps the radio off. |
+| `own_sensor` | 0 | 1 sends the sensor data of this board to the computer |
+
+## Sensors on this Board
+
+With `own_sensor` at 1, the board sends the messages `/Receiver_001/sensor` next to the messages of the other boards. Replace the dummy data in `loop()` with your sensors.
+
+With the `channel` at 0, the device uses no radio at all. It then suits an instrument that stays connected to a computer, or a place that does not allow radios. The following messages select this mode, and the last one restarts the device:
+
+```
+/Receiver_001/settings/channel 0
+/Receiver_001/settings/own_sensor 1
+/Receiver_001/writesettings
+/Receiver_001/reboot
+```
 
 ## Limits
 

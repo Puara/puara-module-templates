@@ -16,7 +16,6 @@
 #include "puara_defaults.h"
 #include <OSCMessage.h>
 
-#include <iostream>
 #include <vector>
 
 Puara puara;
@@ -89,7 +88,7 @@ void loop() {
 
   static bool last_sent = true;
   if (sent != last_sent) {
-    std::cout << (sent ? "The receiver answers again" : "The receiver does not answer") << std::endl;
+    printf("%s\n", sent ? "The receiver answers again" : "The receiver does not answer");
     last_sent = sent;
   }
 

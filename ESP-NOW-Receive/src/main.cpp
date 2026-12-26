@@ -3,10 +3,13 @@
 // Input Devices and Music Interaction Laboratory (IDMIL), McGill University  //
 // Puara Module : ESP-NOW-Receive template                                    //
 //                                                                            //
-// This template receives the OSC messages that other ESP32 boards send with  //
-// ESP-NOW (see the template ESP-NOW-Send), and forwards them to a computer   //
-// on the USB cable. The computer reads OSC messages in SLIP frames, at       //
-// 115200 baud.                                                               //
+// This template is the relay between ESP-NOW and a computer. It receives the //
+// OSC messages that other ESP32 boards send (see the template ESP-NOW-Send), //
+// and forwards them on the USB cable. The computer reads OSC messages in     //
+// SLIP frames, at 115200 baud.                                               //
+//                                                                            //
+// The board can also send its own sensor data on the cable. With the channel //
+// 0 it does only this, and uses no radio.                                    //
 //                                                                            //
 // The WiFi stays off, so this device has no web page. Change its settings    //
 // with OSC messages on the serial port (see the README of this template).    //
@@ -15,8 +18,24 @@
 #include "Arduino.h"
 #include "puara.h"
 #include "puara_defaults.h"
+#include <OSCMessage.h>
+
+#include <vector>
 
 Puara puara;
+
+// Dummy sensor data of this board, used as example
+float sensor;
+
+// CNMAT's OSC library writes the bytes of a message to a Print object. This one keeps them.
+class Packet : public Print {
+public:
+  size_t write(uint8_t byte) override {
+    bytes.push_back(byte);
+    return 1;
+  }
+  std::vector<uint8_t> bytes;
+};
 
 /*
  * This function receives the packets, one at a time. ESP-NOW packets are not
@@ -42,13 +61,38 @@ void setup() {
   puara.use_wifi(false);
   puara.start();
 
-  puara.set_espnow_handler(onPacket);
-  puara.start_espnow(puara.getVarNumber("channel"));
+  // The channel 0 keeps the radio off
+  const int channel = puara.getVarNumber("channel");
+  if (channel != 0) {
+    puara.set_espnow_handler(onPacket);
+    puara.start_espnow(channel);
+  }
 }
 
 void loop() {
-  // onPacket() runs in its own task, so this function has nothing to do
-  vTaskDelay(1000 / portTICK_PERIOD_MS);
+  // onPacket() runs in its own task, so this function only sends the data of this board
+  if (puara.getVarNumber("own_sensor") != 0) {
+    /*
+     If using actual sensors, read their values here instead of the dummy data.
+    */
+
+    /* Example for reading an analog sensor connected to pin 7 */
+    // int sensor_analog = analogRead(7);
+
+    // Update the dummy sensor variable with a random number
+    sensor = static_cast<float>(rand()) / (static_cast<float>(RAND_MAX / 10));
+
+    // The default OSC address is "/Receiver_001/sensor"
+    OSCMessage message(("/" + puara.dmi_name() + "/sensor").c_str());
+    message.add(sensor);
+
+    Packet packet;
+    message.send(packet);
+    puara.send_serial_osc(packet.bytes.data(), packet.bytes.size());
+  }
+
+  /* For faster/slower transmission, manage speed of process here.            */
+  vTaskDelay(20 / portTICK_PERIOD_MS);
 }
 
 /*
