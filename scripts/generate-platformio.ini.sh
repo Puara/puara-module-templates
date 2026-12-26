@@ -73,6 +73,14 @@ case "${TEMPLATE}" in
     echo "    $PUARA_MODULE_PATH" >> "${OUTPUT_FILE}"
     echo "    h2zero/NimBLE-Arduino" >> "${OUTPUT_FILE}"
     ;;
+  BLE-MIDI|BLE-Serial)
+    echo "    $PUARA_MODULE_PATH" >> "${OUTPUT_FILE}"
+    echo "    h2zero/NimBLE-Arduino@2.6.1" >> "${OUTPUT_FILE}"
+    if [[ "${TEMPLATE}" == "BLE-Serial" ]]; then
+      echo "    $PUARA_CNMAT_OSC_PATH" >> "${OUTPUT_FILE}"
+    fi
+    echo "extra_scripts = pre:skip_bluetooth.py" >> "${OUTPUT_FILE}"
+    ;;
   button-osc)
     echo "    $PUARA_MODULE_PATH" >> "${OUTPUT_FILE}"
     echo "    https://github.com/cnmat/OSC#3.5.8" >> "${OUTPUT_FILE}"
