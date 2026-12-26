@@ -9,8 +9,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # we have 9 pio templates, which we want to build for 5 different boards
-        template: [basic, basic-gestures, filesystem, OSC-Duplex, OSC-Send, OSC-Receive, button-osc, libmapper-osc, ble-advertising]
+        # we have 10 pio templates, which we want to build for 5 different boards
+        template: [basic, basic-gestures, filesystem, OSC-Duplex, OSC-Send, OSC-Receive, button-osc, libmapper-osc, ble-advertising, USB-MIDI]
         environment:
           - name: xiao_esp32s3
             board: seeed_xiao_esp32s3
@@ -30,6 +30,19 @@ jobs:
             # think about adding esp32 : e22, s2, c2, c5, c61, h2, h21, h4, 
         exclude:
           - template: libmapper-osc
+            environment:
+              name: ESP32-C6
+          # USB-MIDI needs USB-OTG, which only the ESP32-S3 has among these boards
+          - template: USB-MIDI
+            environment:
+              name: tinypico
+          - template: USB-MIDI
+            environment:
+              name: m5stick-c
+          - template: USB-MIDI
+            environment:
+              name: ESP32-C3
+          - template: USB-MIDI
             environment:
               name: ESP32-C6
 
