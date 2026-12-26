@@ -11,8 +11,6 @@
 #include "puara.h"
 #include "puara_defaults.h"
 
-#include <iostream>
-
 // Initialize Puara's module manager
 Puara puara;
 
@@ -47,12 +45,10 @@ void setup() {
      * Printing the settings. The configuration prints during the initialization
      * (puara.start)
      */
-    std::cout << "\n"
-    << "Settings:\n"
-    << "Hitchhiker: "           << puara.getVarText ("Hitchhiker")            << "\n"
-    << "answer_to_everything: " << puara.getVarNumber("answer_to_everything") << "\n"
-    << "variable3: "            << puara.getVarNumber("variable3")            << "\n"
-    << std::endl;
+    printf("\nSettings:\n");
+    printf("Hitchhiker: %s\n", puara.getVarText("Hitchhiker").c_str());
+    printf("answer_to_everything: %g\n", puara.getVarNumber("answer_to_everything"));
+    printf("variable3: %g\n\n", puara.getVarNumber("variable3"));
 }
 
 void loop() {
@@ -61,7 +57,7 @@ void loop() {
     sensor = static_cast <float> (rand()) / (static_cast <float> (RAND_MAX/10));
 
     // print the dummy sensor data
-    std::cout << "Dummy sensor value: " << sensor << std::endl;
+    printf("Dummy sensor value: %g\n", sensor);
 
     // run at 1 Hz (1 message per second)
     vTaskDelay(1000 / portTICK_PERIOD_MS);

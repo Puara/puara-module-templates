@@ -134,6 +134,8 @@ For more detailed documentation, please refer to the mdBook in the puara-module'
 The [puara-module-templates](https://github.com/Puara/puara-module-templates) repository includes multiple examples demonstrating different use cases and functionalities.
 Each example keeps its default configuration and settings in `src/puara_defaults.h`, and its partition table in `partitions.csv`. The web pages are part of the firmware.
 
+The partition table has two partitions of 2.03 MB for the firmware (the `filesystem` template has only one). The second one is for updates over the network, which puara-module does not offer yet. A device with an older table gets the new one with the next upload over USB, and keeps its saved values (see [Firmware Size](https://puara.github.io/puara-module/firmware_size.html)).
+
 ---
 
 ### 1. Basic Example
