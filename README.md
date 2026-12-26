@@ -237,6 +237,30 @@ puara-module does not need a filesystem. Use this template only when your projec
 
 ---
 
+### 10. ESP-NOW Examples
+
+Send OSC messages between ESP32 boards without a router and without a WiFi network. These two templates work together:
+- `ESP-NOW-Send` sends dummy sensor data as OSC messages with ESP-NOW, and keeps the WiFi off
+- `ESP-NOW-Receive` is the relay. It stays connected to a computer with a USB cable, and forwards the messages to its serial port. It can also send its own sensor data on the cable, without any radio.
+- The included serial-to-osc.py script forwards the messages to a UDP port, for programs that cannot read OSC from a serial port
+
+These templates need the version of puara-module that comes after 2.0.0. For detailed instructions, refer to their README files.
+
+---
+
+### 11. Bluetooth Examples
+
+Use a device without a cable and without a network. The two templates need a board with Bluetooth (every ESP32 with WiFi except the ESP32-S2):
+- `BLE-MIDI` turns the board into a wireless MIDI controller for computers, tablets, and phones
+- `BLE-Serial` sends OSC messages to a computer, and receives the same control messages as the USB port
+- The included bluetooth-to-osc.py script forwards the OSC messages between the device and UDP ports
+
+The template `ble-advertising` also uses Bluetooth. It broadcasts sensor data to every computer around, without a connection.
+
+These templates need the version of puara-module that comes after 2.0.0. For detailed instructions, refer to their README files.
+
+---
+
 
 ## References
 
