@@ -37,7 +37,6 @@
 #include <OSCMessage.h>
 #include <WiFiUdp.h>
 
-#include <iostream>
 
 Puara puara;
 WiFiUDP Udp;

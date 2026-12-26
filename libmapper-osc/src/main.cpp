@@ -12,7 +12,6 @@
 // If using Arduino.h, include it before including puara.h
 #include "puara.h"
 #include "puara_defaults.h"
-#include <iostream>
 
 // Include Puara's high-level descriptor library if planning to use the high-level
 // descriptors' functions
@@ -42,7 +41,7 @@ mpr_sig dummy_signal = 0;
 // creating a handler function for the incoming signal + signal
 void lm_callback(mpr_sig sig, mpr_sig_evt evt, mpr_id inst, int length,
                 mpr_type type, const void* value, mpr_time time) {
-    std::cout << "value received: " << *((float*)value) << std::endl;
+    printf("value received: %g\n", *((float*)value));
 }
 mpr_sig dummy_income = 0;
 

@@ -11,7 +11,6 @@
 #include "puara.h"
 #include "puara_defaults.h"
 
-#include <iostream>
 
 // Initialize Puara's module manager
 Puara puara;
@@ -111,16 +110,14 @@ void loop() {
     puara_button.update();
 
     // print the dummy button data and puara-gestures
-    std::cout << "\n"
-    << "Dummy button value: "   << button    << "\n"
-    << "gestures - count: "     << puara_button.count     << "\n"
-    << "gestures - press: "     << puara_button.press     << "\n"
-    << "gestures - tap: "       << puara_button.tap       << "\n"
-    << "gestures - doubleTap: " << puara_button.doubleTap << "\n"
-    << "gestures - tripleTap: " << puara_button.tripleTap << "\n"
-    << "gestures - hold: "      << puara_button.hold      << "\n"
-    << "gestures - pressTime: " << puara_button.pressTime << "\n"
-    << std::endl;
+    printf("\nDummy button value: %d\n", static_cast<int>(button));
+    printf("gestures - count: %u\n", puara_button.count);
+    printf("gestures - press: %d\n", puara_button.press);
+    printf("gestures - tap: %u\n", puara_button.tap);
+    printf("gestures - doubleTap: %u\n", puara_button.doubleTap);
+    printf("gestures - tripleTap: %u\n", puara_button.tripleTap);
+    printf("gestures - hold: %d\n", puara_button.hold);
+    printf("gestures - pressTime: %u\n\n", puara_button.pressTime);
 
     /*
      * Sending OSC messages.
@@ -142,7 +139,7 @@ void loop() {
         Udp.endPacket();
         msg1.empty();
         
-        std::cout << "Message send to " << oscIP_1 << ":" << oscPort_1 << std::endl;
+        printf("Message send to %s:%d\n", oscIP_1.c_str(), oscPort_1);
     }
 
 
