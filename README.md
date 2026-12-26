@@ -237,6 +237,17 @@ puara-module does not need a filesystem. Use this template only when your projec
 
 ---
 
+### 10. USB-MIDI Example
+
+Turns an ESP32-S3 board into a MIDI controller on its USB cable, without a driver. This template:
+- Sends dummy sensor data as MIDI control changes
+- Receives MIDI messages and prints them on a serial port of the same USB cable
+- Chooses the MIDI channel and the controller number with the settings of the web interface
+
+For detailed instructions, refer to the template's README file.
+
+---
+
 
 ## References
 
