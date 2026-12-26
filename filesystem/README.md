@@ -22,7 +22,7 @@ Without this upload, the sketch formats an empty filesystem, prints `Could not o
 
 ## Partition Table
 
-The `partitions.csv` file of this template gives 1 MB to the files (the `littlefs` partition) and about 2.9 MB to the firmware. The other templates have no `littlefs` partition and give 3.9 MB to the firmware. The `puara` partition stays at the same address, so a device that already runs one of our templates keeps its configuration and its settings.
+The `partitions.csv` file of this template gives 1 MB to the files (the `littlefs` partition) and about 2.9 MB to the firmware. The other templates have no `littlefs` partition, and have two partitions of 1.9 MB for the firmware. The second one is for updates over the network, which this template cannot receive. The `puara` partition stays at the same address, so a device that already runs one of our templates keeps its configuration and its settings.
 
 To change the space of the files, edit the size of `app0` and the offset and size of `littlefs`. The offset of an `app` partition must be a multiple of 0x10000, and the partitions must not overlap.
 
