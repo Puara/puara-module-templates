@@ -27,9 +27,6 @@ Puara puara;
 // Instantiate a data holder (struct) to calculate the gestures
 puara_gestures::Imu9Axis puaraIMU;
 
-// Instatiate full orientation
-IMU_Orientation orientation;
-
 // Instatiate IMU-related gestures: jab, shake
 // In this example, we tied the data holder to facilitate using the library
 puara_gestures::Jab3D jab(&puaraIMU.accl);
