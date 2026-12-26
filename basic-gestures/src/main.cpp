@@ -5,7 +5,6 @@
 //****************************************************************************//
 
 #include "Arduino.h"
-#include <iostream>
 
 // Include Puara's module manager
 // If using Arduino.h, include it before including puara.h
@@ -63,12 +62,10 @@ void setup() {
      * Printing the settings. The configuration prints during the initialization
      * (puara.start)
      */
-    std::cout << "\n"
-    << "Settings:\n"
-    << "Hitchhiker: "           << puara.getVarText  ("Hitchhiker")           << "\n"
-    << "answer_to_everything: " << puara.getVarNumber("answer_to_everything") << "\n"
-    << "variable3: "            << puara.getVarNumber("variable3")            << "\n"
-    << std::endl;
+    printf("\nSettings:\n");
+    printf("Hitchhiker: %s\n", puara.getVarText("Hitchhiker").c_str());
+    printf("answer_to_everything: %g\n", puara.getVarNumber("answer_to_everything"));
+    printf("variable3: %g\n\n", puara.getVarNumber("variable3"));
 }
 
 void loop() {
@@ -88,32 +85,21 @@ void loop() {
     puaraIMU.magn.z = imu.getMagZ();
 
     // Print the simulated IMU data
-    std::cout << "Simulated IMU data: [" 
-    << puaraIMU.accl.x << ","
-    << puaraIMU.accl.y << ","
-    << puaraIMU.accl.z << ","
-    << puaraIMU.gyro.x << ","
-    << puaraIMU.accl.y << ","
-    << puaraIMU.accl.z << ","
-    << puaraIMU.magn.x << ","
-    << puaraIMU.magn.y << ","
-    << puaraIMU.magn.z << "]"
-    << std::endl;
+    printf("Simulated IMU data: [%g,%g,%g,%g,%g,%g,%g,%g,%g]\n",
+        puaraIMU.accl.x, puaraIMU.accl.y, puaraIMU.accl.z,
+        puaraIMU.gyro.x, puaraIMU.gyro.y, puaraIMU.gyro.z,
+        puaraIMU.magn.x, puaraIMU.magn.y, puaraIMU.magn.z);
 
     // Call update to calculate each gesture
     // Since we tied our holder, the update function can be called without any arguments
     jab.update();
 
     // Now we can access the current jab value with
-    std::cout << "Jab: ["
-    << jab.x.current_value() << jab.y.current_value() << jab.z.current_value() << "]" 
-    << std::endl;
+    printf("Jab: [%g,%g,%g]\n", jab.x.current_value(), jab.y.current_value(), jab.z.current_value());
 
     // Alternatively, one can use directly evaluate the return of the update function  
     if (shake.update()) {
-        std::cout << "Shake: ["
-        << shake.x.current_value() << shake.y.current_value() << shake.z.current_value() << "]" 
-        << std::endl;
+        printf("Shake: [%g,%g,%g]\n", shake.x.current_value(), shake.y.current_value(), shake.z.current_value());
     };
 
     // run at ~100 Hz
