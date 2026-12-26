@@ -64,7 +64,7 @@ case "${TEMPLATE}" in
     echo "    $PUARA_MODULE_PATH" >> "${OUTPUT_FILE}"
     echo "    $PUARA_GESTURES_PATH" >> "${OUTPUT_FILE}"
     ;;
-  OSC-Duplex|OSC-Send|OSC-Receive)
+  OSC-Duplex|OSC-Send|OSC-Receive|ESP-NOW-Send|ESP-NOW-Receive)
     echo "    $PUARA_MODULE_PATH" >> "${OUTPUT_FILE}"
     echo "    $PUARA_CNMAT_OSC_PATH" >> "${OUTPUT_FILE}"
     ;;
