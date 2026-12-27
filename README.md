@@ -250,6 +250,17 @@ For detailed instructions, refer to the template's README file.
 
 ---
 
+### 11. ESP-NOW Examples
+
+Send OSC messages between ESP32 boards without a router and without a WiFi network. These two templates work together:
+- `ESP-NOW-Send` sends dummy sensor data as OSC messages with ESP-NOW, and keeps the WiFi off
+- `ESP-NOW-Receive` is the relay. It stays connected to a computer with a USB cable, and forwards the messages to its serial port. It can also send its own sensor data on the cable, without any radio.
+- The included serial-to-osc.py script forwards the messages to a UDP port, for programs that cannot read OSC from a serial port
+
+For detailed instructions, refer to their README files.
+
+---
+
 
 ## References
 
