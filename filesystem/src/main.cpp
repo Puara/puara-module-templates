@@ -14,7 +14,6 @@
 #include <LittleFS.h>
 
 #include <atomic>
-#include <iostream>
 #include <string>
 #include <vector>
 
@@ -40,7 +39,7 @@ void readSequence() {
     const std::string path = puara.getVarText("sequence_file");
     File file = LittleFS.open(path.c_str(), "r");
     if (!file || file.isDirectory()) {
-        std::cout << "Could not open " << path << ". Did you upload the filesystem?" << std::endl;
+        printf("Could not open %s. Did you upload the filesystem?\n", path.c_str());
         return;
     }
     while (file.available()) {
@@ -49,7 +48,7 @@ void readSequence() {
             sequence.push_back(line.toFloat());
         }
     }
-    std::cout << "Read " << sequence.size() << " values from " << path << std::endl;
+    printf("Read %u values from %s\n", (unsigned)sequence.size(), path.c_str());
 }
 
 // Counts the starts of the device in a file that the device writes
@@ -62,16 +61,16 @@ void countStarts() {
     if (File file = LittleFS.open("/starts.txt", "w")) {
         file.println(starts);
     }
-    std::cout << "This device started " << starts << " times" << std::endl;
+    printf("This device started %d times\n", starts);
 }
 
 void listFiles() {
-    std::cout << "Files (" << LittleFS.usedBytes() << " of " << LittleFS.totalBytes() << " bytes used):\n";
+    printf("Files (%u of %u bytes used):\n", (unsigned)LittleFS.usedBytes(), (unsigned)LittleFS.totalBytes());
     File root = LittleFS.open("/");
     while (File file = root.openNextFile()) {
-        std::cout << "  " << file.path() << " (" << file.size() << " bytes)\n";
+        printf("  %s (%u bytes)\n", file.path(), (unsigned)file.size());
     }
-    std::cout << std::endl;
+    printf("\n");
 }
 
 void setup() {
@@ -97,7 +96,7 @@ void setup() {
      * partition when it holds no filesystem, for example before the first upload.
      */
     if (!LittleFS.begin(true, "/littlefs", 10, "littlefs")) {
-        std::cout << "Could not mount the littlefs partition" << std::endl;
+        printf("Could not mount the littlefs partition\n");
         return;
     }
     countStarts();
@@ -113,7 +112,7 @@ void loop() {
 
     // print the next value of the sequence
     if (!sequence.empty()) {
-        std::cout << "Sequence value: " << sequence[next_value] << std::endl;
+        printf("Sequence value: %g\n", sequence[next_value]);
         next_value = (next_value + 1) % sequence.size();
     }
 

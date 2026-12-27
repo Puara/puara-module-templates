@@ -37,7 +37,6 @@
 #include <OSCMessage.h>
 #include <WiFiUdp.h>
 
-#include <iostream>
 
 Puara puara;
 WiFiUDP Udp;
@@ -130,7 +129,7 @@ void loop() {
     msg1.send(Udp);
     Udp.endPacket();
     msg1.empty();
-    std::cout << "Message send to " << oscIP << ":" << oscPort << std::endl;
+    printf("Message send to %s:%d\n", oscIP.c_str(), oscPort);
   }
 
   /* For faster/slower transmission, manage speed of process here.            */

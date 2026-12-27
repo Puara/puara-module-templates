@@ -134,6 +134,8 @@ For more detailed documentation, please refer to the mdBook in the puara-module'
 The [puara-module-templates](https://github.com/Puara/puara-module-templates) repository includes multiple examples demonstrating different use cases and functionalities.
 Each example keeps its default configuration and settings in `src/puara_defaults.h`, and its partition table in `partitions.csv`. The web pages are part of the firmware.
 
+The partition table has two partitions of 2.03 MB for the firmware (the `filesystem` template has only one). The second one is for updates over the network, which puara-module does not offer yet. A device with an older table gets the new one with the next upload over USB, and keeps its saved values (see [Firmware Size](https://puara.github.io/puara-module/firmware_size.html)).
+
 ---
 
 ### 1. Basic Example
@@ -237,7 +239,18 @@ puara-module does not need a filesystem. Use this template only when your projec
 
 ---
 
-### 10. ESP-NOW Examples
+### 10. USB-MIDI Example
+
+Turns an ESP32-S3 board into a MIDI controller on its USB cable, without a driver. This template:
+- Sends dummy sensor data as MIDI control changes
+- Receives MIDI messages and prints them on a serial port of the same USB cable
+- Chooses the MIDI channel and the controller number with the settings of the web interface
+
+For detailed instructions, refer to the template's README file.
+
+---
+
+### 11. ESP-NOW Examples
 
 Send OSC messages between ESP32 boards without a router and without a WiFi network. These two templates work together:
 - `ESP-NOW-Send` sends dummy sensor data as OSC messages with ESP-NOW, and keeps the WiFi off
