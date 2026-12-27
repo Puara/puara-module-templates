@@ -10,7 +10,7 @@ TEMPLATE="${TEMPLATE_DIR%-littlefs}"
 TEMPLATE="${TEMPLATE%-spiffs}"
 
 if [[ -z "$PUARA_MODULE_PATH" ]]; then
-  PUARA_MODULE_COMMIT_HASH="#2.0.0"
+  PUARA_MODULE_COMMIT_HASH="#2.1.0"
   PUARA_MODULE_PATH="https://github.com/Puara/puara-module.git$PUARA_MODULE_COMMIT_HASH"
 fi
 

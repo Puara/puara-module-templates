@@ -29,6 +29,11 @@ void setup() {
     // Uncomment this line to protect the web pages with the access point password (APpasswd)
     // puara.require_web_password();
 
+    // Uncomment this line to update the firmware from the web page, without a USB cable. First
+    // change the access point password (APpasswd), because the device refuses updates while it
+    // uses the password of this template.
+    // puara.allow_web_updates();
+
     /*
      * The Puara start function reads the configuration and the settings (the defaults
      * above, replaced by the values saved on the board), starts the wi-fi AP, connects
