@@ -261,6 +261,19 @@ For detailed instructions, refer to their README files.
 
 ---
 
+### 12. Bluetooth Examples
+
+Use a device without a cable and without a network. The two templates need a board with Bluetooth (every ESP32 with WiFi except the ESP32-S2):
+- `BLE-MIDI` turns the board into a wireless MIDI controller for computers, tablets, and phones
+- `BLE-Serial` sends OSC messages to a computer, and receives the same control messages as the USB port
+- The included bluetooth-to-osc.py script forwards the OSC messages between the device and UDP ports
+
+The template `ble-advertising` also uses Bluetooth. It broadcasts sensor data to every computer around, without a connection.
+
+For detailed instructions, refer to their README files.
+
+---
+
 
 ## References
 
