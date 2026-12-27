@@ -12,7 +12,6 @@
 #include "NimBLEDevice.h"
 #include "puara.h"
 #include "puara_defaults.h"
-#include <iostream>
 
 Puara puara;
 
@@ -53,18 +52,15 @@ void setup() {
     puara.start();
 
     // Printing custom settings stored:
-    std::cout << "\n"
-    << "Settings:\n"
-    << "Hitchhiker: " << puara.getVarText ("Hitchhiker") << "\n"
-    << "answer_to_everything: " << puara.getVarNumber("answer_to_everything") << "\n"
-    << "You may change these to have custom values kept in memory for your project.\n" 
-    << std::endl;
+    printf("\nSettings:\n");
+    printf("Hitchhiker: %s\n", puara.getVarText("Hitchhiker").c_str());
+    printf("answer_to_everything: %g\n", puara.getVarNumber("answer_to_everything"));
+    printf("You may change these to have custom values kept in memory for your project.\n\n");
 
-    std::cout<< "This template must be used with the BLE-CBOR-to-OSC_script.\n"
-    << "It advertises dummy sensor data as CBOR over BLE Manufacturer Data\n"
-    << "packets. The script scans for the advertisement, decodes the CBOR data,\n"
-    << "and sends it as OSC messages to be used in your favorite environment.\n"
-    << std::endl;
+    printf("This template must be used with the BLE-CBOR-to-OSC_script.\n"
+           "It advertises dummy sensor data as CBOR over BLE Manufacturer Data\n"
+           "packets. The script scans for the advertisement, decodes the CBOR data,\n"
+           "and sends it as OSC messages to be used in your favorite environment.\n\n");
 
     // Set up the advertisement with NimBLE and give it name and manufacturer data
     pAdvertising = NimBLEDevice::getAdvertising();
