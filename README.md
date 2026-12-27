@@ -261,7 +261,7 @@ For detailed instructions, refer to their README files.
 
 ---
 
-### 11. Bluetooth Examples
+### 12. Bluetooth Examples
 
 Use a device without a cable and without a network. The two templates need a board with Bluetooth (every ESP32 with WiFi except the ESP32-S2):
 - `BLE-MIDI` turns the board into a wireless MIDI controller for computers, tablets, and phones
@@ -270,7 +270,7 @@ Use a device without a cable and without a network. The two templates need a boa
 
 The template `ble-advertising` also uses Bluetooth. It broadcasts sensor data to every computer around, without a connection.
 
-These templates need the version of puara-module that comes after 2.0.0. For detailed instructions, refer to their README files.
+For detailed instructions, refer to their README files.
 
 ---
 
