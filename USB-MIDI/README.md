@@ -24,7 +24,7 @@ Change the settings on the web page of the device (see [Browser Pages](https://p
 | `midiChannel` | 1 | MIDI channel, from 1 to 16 |
 | `midiController` | 1 | Number of the controller, from 0 to 127 (1 is the modulation wheel) |
 
-The MIDI software shows the name of the device (`Puara_001`). To use several devices, give another `id` to each of them in `src/puara_defaults.h`. puara-module 2.0.0 uses the `id` of this file for the USB name, and later versions also use the one saved on the web page.
+The MIDI software shows the name of the device (`Puara_001`). To use several devices, give another `id` to each of them in `src/puara_defaults.h`. An `id` saved on the web page takes precedence over this file.
 
 ## Serial Port
 
