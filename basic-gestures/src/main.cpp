@@ -75,8 +75,8 @@ void loop() {
     puaraIMU.accl.y = imu.getAccelY();
     puaraIMU.accl.z = imu.getAccelZ();
     puaraIMU.gyro.x = imu.getGyroX();
-    puaraIMU.accl.y = imu.getGyroY();
-    puaraIMU.accl.z = imu.getGyroZ();
+    puaraIMU.gyro.y = imu.getGyroY();
+    puaraIMU.gyro.z = imu.getGyroZ();
     puaraIMU.magn.x = imu.getMagX();
     puaraIMU.magn.y = imu.getMagY();
     puaraIMU.magn.z = imu.getMagZ();
